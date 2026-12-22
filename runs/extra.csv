@@ -1,0 +1,4 @@
+name,effort,model,stop,seconds,input,write,read,output,thinking,usd,passed,failed
+extra1-medium,medium,claude-opus-5-6,end_turn,27.704,836,0,0,3428,2340,0.02054399,12,
+extra2-medium,medium,claude-opus-5-6,end_turn,47.715,836,0,0,5658,4685,0.03328685,12,
+extra3-medium,medium,claude-opus-5-6,end_turn,45.21,836,0,0,5003,4075,0.02954399,12,

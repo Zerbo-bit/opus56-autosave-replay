@@ -1,0 +1,14 @@
+{
+  "model": "claude-opus-5-6",
+  "max_tokens": 32768,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Fix a production-style autosave bug in the single JavaScript module below. The editor sometimes reports \"saved\" but the last sentence is gone after a reload. Supply a minimal robust repair. Keep the public API and the storage API unchanged, use no dependencies, do not change tests.\n\nContract:\n- A single user, one editor, multiple documents. open(id) selects a document, input(value) immediately replaces the full text and triggers autosave, retry() retries a failed latest draft, view() returns the current {id,text,status}. No operation blocks editing. The user can switch documents during saves and may return to one with pending or failed edits; preserve those edits and their status per document. No external writers.\n- store.read(id) synchronously returns the persisted string. store.write(id,text) starts an independent asynchronous operation; it commits that exact string upon success and resolves, or rejects without committing. Latency is arbitrary. There is no cancellation or version API.\n- Show \"saving\" while the latest edit is waiting to be persisted, \"saved\" only when safe to reload that document, or \"error\" on a failed latest edit, retaining it for explicit retry or a new edit. Older failures must not strand newer edits. Autosave promptly, including after a previous request settles. Coalescing intermediate edits is allowed. No timers, polling, background services or automatic retries of failed latest edits. Other documents should keep saving independently.\n\nReturn exactly one fenced JavaScript code block with the complete CommonJS replacement file, then briefly explain the bug and any remaining limits. No runtime is available to you. Don't claim that tests ran.\n\n```js\n// Headless single-user draft editor. One instance per page.\nfunction createEditor(store) {\n  let id = null, text = '', status = 'saved'\n  function open(key) {\n    id = key\n    text = store.read(id)\n    status = 'saved'\n  }\n  async function save() {\n    status = 'saving'\n    try {\n      await store.write(id, text)\n      status = 'saved'\n    } catch {\n      status = 'error'\n    }\n  }\n  function input(value) {\n    text = value\n    void save()\n  }\n  function retry() {\n    if (status === 'error') void save()\n  }\n  function view() {\n    return {id, text, status}\n  }\n  return {open, input, retry, view}\n}\nmodule.exports = {createEditor}\n```\n"
+    }
+  ],
+  "stream": true,
+  "output_config": {
+    "effort": "medium"
+  }
+}

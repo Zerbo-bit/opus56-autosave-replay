@@ -1,0 +1,10 @@
+name,effort,model,stop,seconds,input,write,read,output,thinking,usd,passed,failed
+formal1-low,low,claude-opus-5-6,end_turn,42.89,803,0,0,5009,4071,0.02954057,12,
+formal2-medium,medium,claude-opus-5-6,end_turn,37.456,803,0,0,4510,3436,0.02668914,11,repeatText
+formal3-high,high,claude-opus-5-6,end_turn,161.663,803,0,0,23430,22465,0.13480342,11,repeatText
+formal4-medium,medium,claude-opus-5-6,end_turn,62.177,803,0,0,7088,6039,0.04142057,11,repeatText
+formal5-high,high,claude-opus-5-6,end_turn,104.49,803,0,0,15628,14373,0.09022057,11,repeatText
+formal6-low,low,claude-opus-5-6,end_turn,40.756,803,0,0,4643,3722,0.02744914,11,repeatText
+formal7-high,high,claude-opus-5-6,end_turn,163.647,803,0,0,21652,20654,0.12464342,11,repeatText
+formal8-low,low,claude-opus-5-6,end_turn,38.646,803,0,0,4407,3468,0.02610057,11,repeatText
+formal9-medium,medium,claude-opus-5-6,end_turn,37.63,803,0,0,4435,3435,0.02626057,12,
